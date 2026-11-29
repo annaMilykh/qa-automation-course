@@ -1,5 +1,5 @@
 import { test as base } from "@playwright/test";
-import { PageManager } from "../managers/PageManager";
+import { PageManager } from "../pages";
 
 type AppFixtures = {
   pages: PageManager;

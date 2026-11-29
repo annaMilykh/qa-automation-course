@@ -1,4 +1,8 @@
+import { config } from "dotenv";
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
+
+config({ path: path.resolve(__dirname, ".env") });
 
 export default defineConfig({
   testDir: "./src/specs",

@@ -5,12 +5,15 @@ import { HomePage } from "./home.page";
 export class PageManager {
   private readonly page: Page;
 
-  readonly loginPage: LoginPage;
-  readonly homePage: HomePage;
-
   constructor(page: Page) {
     this.page = page;
-    this.loginPage = new LoginPage(this.page);
-    this.homePage = new HomePage(this.page);
+  }
+
+  get loginPage(): LoginPage {
+    return new LoginPage(this.page);
+  }
+
+  get homePage(): HomePage {
+    return new HomePage(this.page);
   }
 }

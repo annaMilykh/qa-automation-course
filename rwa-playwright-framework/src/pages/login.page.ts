@@ -1,7 +1,11 @@
-import type { Locator } from "@playwright/test";
-import { BasePage } from "./BasePage";
+import type { Locator, Page } from "@playwright/test";
+import { BasePage } from "./base.page";
 
 export class LoginPage extends BasePage {
+  constructor(page: Page) {
+  super(page, "/signin");
+}
+
   get usernameInput(): Locator {
     return this.page.getByTestId("signin-username").locator("input");
   }
@@ -12,9 +16,5 @@ export class LoginPage extends BasePage {
 
   get signInButton(): Locator {
     return this.page.getByTestId("signin-submit");
-  }
-
-  async openLoginPage(): Promise<void> {
-    await this.open("/signin");
   }
 }

@@ -1,4 +1,1 @@
-export { BasePage } from "./BasePage";
-export { LoginPage } from "./LoginPage";
-export { HomePage } from "./HomePage";
-export { PageManager } from "./PageManager";
+export { PageManager } from "./page.manager";

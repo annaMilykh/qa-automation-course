@@ -1,6 +1,7 @@
 import type { Page } from "@playwright/test";
 import { LoginPage } from "./login.page";
 import { HomePage } from "./home.page";
+import { SignUpPage } from "./sign-up.page";
 
 export class PageManager {
   private readonly page: Page;
@@ -15,5 +16,9 @@ export class PageManager {
 
   get homePage(): HomePage {
     return new HomePage(this.page);
+  }
+
+  get signUpPage(): SignUpPage {
+    return new SignUpPage(this.page);
   }
 }

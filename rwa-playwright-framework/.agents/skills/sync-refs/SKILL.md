@@ -33,12 +33,18 @@ behavior, selectors, and business logic.
    git -C refs/cypress-realworld-app status --short
    ```
 
-4. If there are local changes, stop and report them.
-   Otherwise, update the repository:
+   Run `status --short` as a separate command and inspect its complete output.
+   Do not interpret command exit code 0 as proof that there are no local changes.
+   A non-empty output means that local changes exist; stop and report them.
+
+4. Only when `status --short` output is empty, update the repository:
 
    ```bash
    git -C refs/cypress-realworld-app pull --ff-only
    ```
+
+   Do not combine `status --short` and `pull --ff-only` using `&&` or a script
+   without an explicit check that the status output is empty.
 
 5. Verify that the update was successful.
 

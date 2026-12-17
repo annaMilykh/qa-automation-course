@@ -32,9 +32,13 @@
 ## 4. Architecture and Dependencies
 
 - Follow OOP, SOLID, and DRY principles.
+- Follow a strict dependency hierarchy.
 - Avoid circular dependencies.
-- Access Page Objects through PageManager.
+- Access Page Objects only through PageManager.
 - Use fixtures to initialize PageManager.
+- Test specifications and fixtures must not import individual Page Objects directly.
+- Page Objects must not depend on PageManager.
+- Individual Page Objects must not depend on each other.
 - Export only necessary classes through index.ts.
 - Utilities must not depend on framework-specific classes.
 
@@ -42,6 +46,10 @@
 
 - Keep test scenarios readable and independent.
 - Add meaningful assertions after user actions.
+- Prefer locator-based interactions over coordinate-based interactions.
+  Avoid fixed mouse coordinates and manual element geometry checks unless
+  explicitly required by the test scenario or justified by a demonstrated
+  limitation of Playwright's built-in actionability checks.
 - Use descriptive test names in English.
 - Store credentials in environment variables.
 - Never hardcode sensitive data.

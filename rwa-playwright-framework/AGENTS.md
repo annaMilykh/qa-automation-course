@@ -17,6 +17,8 @@ Base URL: http://localhost:3000
 - src/pages/index.ts: Public export of PageManager
 - refs: Application source code references
 - .agents/skills: AI agent skills
+  - sync-refs: synchronize application reference sources
+  - test-plan: prepare risk-based test plans before implementation
 - scripts: Automation and maintenance scripts
 - CODE_CONVENTION.md: Project coding standards
 
@@ -52,6 +54,26 @@ Base URL: http://localhost:3000
 13. Access Page Objects through PageManager.
 14. Use navigate() without arguments
     to open pages.
+15. Before creating or reviewing test coverage,
+    use the test-plan skill for test planning and
+    sync-refs for application references.
+16. Before test-plan approval, project research,
+    reference synchronization, and other agreed
+    preparatory actions are allowed. Test implementation
+    and unapproved file changes are prohibited.
+17. Do not expand API testing, network interception,
+    or cookie/session coverage beyond the approved scope.
+    Obtain approval before changing that scope.
+18. Critically evaluate user proposals and requirements.
+    Explain disagreement and offer an alternative solution
+    instead of merely rejecting it.
+19. Distinguish source-code concerns from confirmed defects.
+    For suspected UI issues, provide reproduction steps,
+    runtime verification steps, and relevant source locations.
+20. If a repeated AI error reveals a process gap, propose
+    a permanent instruction or skill update. Do not change
+    instructions or project files until that proposal is
+    explicitly approved.
 
 ## Application References
 
@@ -59,7 +81,7 @@ Base URL: http://localhost:3000
 2. Do not invent application behavior or selectors.
 3. Use the sync-refs skill located at
    .agents/skills/sync-refs/SKILL.md
-   to update references before writing or reviewing tests.ы
+   to update references before writing or reviewing tests.
 4. Do not modify application source code in refs.
 
 ## Code Quality
